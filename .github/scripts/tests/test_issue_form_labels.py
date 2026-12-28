@@ -99,10 +99,10 @@ _No response_
 
 class LabelsFor(unittest.TestCase):
     def test_bug_form(self):
-        self.assertEqual(ifl.labels_for(BUG_BODY), ["aidcx", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(BUG_BODY), ["sandbox", "mac", "sev-blocker"])
 
     def test_crlf_body(self):
-        self.assertEqual(ifl.labels_for(BUG_BODY.replace("\n", "\r\n")), ["aidcx", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(BUG_BODY.replace("\n", "\r\n")), ["sandbox", "mac", "sev-blocker"])
 
     def test_enhancement_form(self):
         self.assertEqual(ifl.labels_for(ENHANCEMENT_BODY), ["mcp"])
@@ -136,7 +136,7 @@ class LabelsFor(unittest.TestCase):
         # even though it comes before the real field.
         fake = "```\n### How bad is it?\n\nCosmetic\n```\n"
         body = BUG_BODY.replace("The container starts.\n", "The container starts.\n" + fake)
-        self.assertEqual(ifl.labels_for(body), ["aidcx", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(body), ["sandbox", "mac", "sev-blocker"])
 
     def test_first_heading_wins(self):
         body = BUG_BODY + "\n### MAIT component\n\nDocumentation\n"

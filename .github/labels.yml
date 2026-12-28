@@ -37,7 +37,7 @@
   description: "Will not be worked on"
 
 # Area
-- name: aidcx
+- name: sandbox
   color: "c5def5"
   description: "Area: runtime sandbox (aidcx and the project containers)"
 - name: mcp
@@ -49,9 +49,9 @@
 - name: apps
   color: "c5def5"
   description: "Area: applications"
-- name: interactions
+- name: hitl
   color: "c5def5"
-  description: "Area: enhanced interactions (video, audio, devices)"
+  description: "Area: human in the loop, enhanced interactions (video, audio, devices)"
 - name: docs
   color: "c5def5"
   description: "Area: documentation"

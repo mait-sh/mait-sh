@@ -15,11 +15,11 @@ import sys
 # Field label in the form -> {dropdown option text -> label}. Keep these in
 # sync with .github/ISSUE_TEMPLATE/*.yml and .github/labels.yml.
 AREA = {
-    "Runtime sandbox": "aidcx",
+    "Runtime sandbox": "sandbox",
     "Agent tools": "mcp",
     "Agent harness": "harness",
     "Applications": "apps",
-    "Enhanced interactions (video, audio, devices)": "interactions",
+    "Enhanced interactions (video, audio, devices)": "hitl",
     "Documentation": "docs",
     "mait.sh portal and MCP": "portal",
     "xCAIO portal and MCP": "xcaio",
