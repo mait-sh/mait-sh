@@ -49,7 +49,7 @@
 - name: apps
   color: "c5def5"
   description: "Area: applications"
-- name: desktop
+- name: interactions
   color: "c5def5"
   description: "Area: enhanced interactions (video, audio, devices)"
 - name: docs
