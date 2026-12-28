@@ -2,13 +2,8 @@
 # Format: a flat list; each item has name, color (6 hex digits, no #) and description.
 # Keep values on one line and do not use "#" inside a value.
 
-# Kind. Bugs and improvements have an issue type, which their forms set.
-- name: question
-  color: "d876e3"
-  description: "A question about using MAIT"
-
-# Status. Accepted, in progress and done are shown by the status of the issue, the component and
-# the impact by issue fields.
+# Status. Accepted, in progress, done and duplicate are shown by the status of the issue, the kind by
+# its type, the component and the impact by issue fields.
 - name: needs-triage
   color: "ededed"
   description: "New; the MAIT Team has not looked at it yet"
@@ -18,9 +13,6 @@
 - name: needs-repro
   color: "f9d0c4"
   description: "We could not reproduce it yet; steps or details needed"
-- name: duplicate
-  color: "cfd3d7"
-  description: "Already reported in another issue"
 
 # Platform
 - name: linux

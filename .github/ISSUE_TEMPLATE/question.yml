@@ -1,8 +1,8 @@
 name: Ask a question
 description: A question about using MAIT that the documentation does not answer.
 title: "[Question]: "
+type: Question
 labels:
-  - question
   - needs-triage
 body:
   - type: markdown

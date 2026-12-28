@@ -15,7 +15,7 @@ class Parse(unittest.TestCase):
         with open(LABELS_FILE, encoding="utf-8") as fh:
             text = fh.read()
         parsed = sync_labels.parse_labels(text)
-        self.assertEqual(len(parsed), 8)
+        self.assertEqual(len(parsed), 6)
         try:
             import yaml
         except ImportError:
