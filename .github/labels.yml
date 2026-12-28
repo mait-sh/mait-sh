@@ -39,19 +39,34 @@
 # Area
 - name: aidcx
   color: "c5def5"
-  description: "Area: the aidcx launcher and project containers"
+  description: "Area: runtime sandbox (aidcx and the project containers)"
 - name: mcp
   color: "c5def5"
   description: "Area: agent tools (MCP servers)"
+- name: harness
+  color: "c5def5"
+  description: "Area: agent harness"
+- name: apps
+  color: "c5def5"
+  description: "Area: applications"
 - name: desktop
   color: "c5def5"
-  description: "Area: desktop and graphical sessions"
+  description: "Area: graphical sessions"
 - name: docs
   color: "c5def5"
   description: "Area: documentation"
 - name: portal
   color: "c5def5"
-  description: "Area: the portal at mait.sh"
+  description: "Area: the mait.sh portal and its MCP"
+- name: xcaio
+  color: "c5def5"
+  description: "Area: the xCAIO portal and its MCP"
+- name: support
+  color: "c5def5"
+  description: "Area: support assistant"
+- name: security-privacy
+  color: "c5def5"
+  description: "Area: security and privacy, not vulnerabilities"
 
 # Platform
 - name: linux

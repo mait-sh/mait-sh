@@ -30,7 +30,7 @@ Mac, inside aidcx terminal
 
 ### MAIT component
 
-aidcx launcher and project containers
+Runtime sandbox
 
 ### Version
 
@@ -44,7 +44,7 @@ date:   2026-11-09T10:00:00Z
 aidcx 1.0.0
 [exit 0]
 ### MAIT component
-Portal (mait.sh, account, sign-in)
+mait.sh portal and MCP
 ```
 
 ### Logs and other output (optional)
@@ -80,7 +80,7 @@ _No response_
 
 ### MAIT component
 
-Agent tools (MCP servers)
+Agent tools
 
 ### How important is this to you?
 
@@ -112,7 +112,7 @@ class LabelsFor(unittest.TestCase):
 
     def test_other_and_not_applicable_add_nothing(self):
         body = BUG_BODY.replace("Mac, inside aidcx terminal", "Not on my computer (portal or docs)") \
-                       .replace("aidcx launcher and project containers", "Other or not sure")
+                       .replace("Runtime sandbox", "Other or not sure")
         self.assertEqual(ifl.labels_for(body), ["sev-blocker"])
 
     def test_each_option(self):
@@ -120,7 +120,7 @@ class LabelsFor(unittest.TestCase):
             body = BUG_BODY.replace("Mac, inside aidcx terminal", platform)
             self.assertIn(label, ifl.labels_for(body))
         for option, label in ifl.AREA.items():
-            body = BUG_BODY.replace("aidcx launcher and project containers", option)
+            body = BUG_BODY.replace("Runtime sandbox", option)
             self.assertIn(label, ifl.labels_for(body))
         for option, label in ifl.SEVERITY.items():
             body = BUG_BODY.replace("Blocks use (I cannot continue)", option)

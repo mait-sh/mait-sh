@@ -20,12 +20,19 @@ body:
     id: component
     attributes:
       label: MAIT component
+      description: >-
+        Runtime sandbox is `aidcx` and the project containers. Agent tools are the MCP servers inside them. For a security vulnerability, do not open an issue: email security@mait.sh.
       options:
-        - aidcx launcher and project containers
-        - Agent tools (MCP servers)
-        - Desktop and graphical sessions
+        - Runtime sandbox
+        - Agent tools
+        - Agent harness
+        - Applications
+        - Graphical sessions
         - Documentation
-        - Portal (mait.sh, account, sign-in)
+        - mait.sh portal and MCP
+        - xCAIO portal and MCP
+        - Support assistant
+        - Security and privacy
         - Other or not sure
     validations:
       required: false
