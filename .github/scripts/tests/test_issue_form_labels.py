@@ -43,8 +43,8 @@ date:   2026-11-09T10:00:00Z
 ### aidcx version
 aidcx 1.0.0
 [exit 0]
-### MAIT component
-mait.sh portal and MCP
+### Where did you run this?
+Linux
 ```
 
 ### Logs and other output (optional)
@@ -99,13 +99,13 @@ _No response_
 
 class LabelsFor(unittest.TestCase):
     def test_bug_form(self):
-        self.assertEqual(ifl.labels_for(BUG_BODY), ["sandbox", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(BUG_BODY), ["mac"])
 
     def test_crlf_body(self):
-        self.assertEqual(ifl.labels_for(BUG_BODY.replace("\n", "\r\n")), ["sandbox", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(BUG_BODY.replace("\n", "\r\n")), ["mac"])
 
-    def test_enhancement_form(self):
-        self.assertEqual(ifl.labels_for(ENHANCEMENT_BODY), ["mcp"])
+    def test_enhancement_form_has_no_platform(self):
+        self.assertEqual(ifl.labels_for(ENHANCEMENT_BODY), [])
 
     def test_no_response(self):
         self.assertEqual(ifl.labels_for(QUESTION_EMPTY), [])
@@ -113,38 +113,32 @@ class LabelsFor(unittest.TestCase):
     def test_other_and_not_applicable_add_nothing(self):
         body = BUG_BODY.replace("Mac, inside aidcx terminal", "Not on my computer (portal or docs)") \
                        .replace("Runtime sandbox", "Other or not sure")
-        self.assertEqual(ifl.labels_for(body), ["sev-blocker"])
+        self.assertEqual(ifl.labels_for(body), [])
 
     def test_each_option(self):
         for platform, label in ifl.PLATFORM.items():
             body = BUG_BODY.replace("Mac, inside aidcx terminal", platform)
             self.assertIn(label, ifl.labels_for(body))
-        for option, label in ifl.AREA.items():
-            body = BUG_BODY.replace("Runtime sandbox", option)
-            self.assertIn(label, ifl.labels_for(body))
-        for option, label in ifl.SEVERITY.items():
-            body = BUG_BODY.replace("Blocks use (I cannot continue)", option)
-            self.assertIn(label, ifl.labels_for(body))
 
     def test_heading_inside_code_fence_is_ignored(self):
-        # The Diagnostics block above holds a fake "### MAIT component"; only
+        # The Diagnostics block above holds a fake "### Where did you run this?"; only
         # the real field counts.
-        self.assertNotIn("portal", ifl.labels_for(BUG_BODY))
+        self.assertNotIn("linux", ifl.labels_for(BUG_BODY))
 
     def test_fenced_heading_before_the_real_field_is_ignored(self):
         # A fenced block in an earlier text answer must not set a label,
         # even though it comes before the real field.
-        fake = "```\n### How bad is it?\n\nCosmetic\n```\n"
+        fake = "```\n### Where did you run this?\n\nLinux\n```\n"
         body = BUG_BODY.replace("The container starts.\n", "The container starts.\n" + fake)
-        self.assertEqual(ifl.labels_for(body), ["sandbox", "mac", "sev-blocker"])
+        self.assertEqual(ifl.labels_for(body), ["mac"])
 
     def test_first_heading_wins(self):
-        body = BUG_BODY + "\n### MAIT component\n\nDocumentation\n"
-        self.assertNotIn("docs", ifl.labels_for(body))
+        body = BUG_BODY + "\n### Where did you run this?\n\nLinux\n"
+        self.assertNotIn("linux", ifl.labels_for(body))
 
     def test_unknown_answer_and_free_text(self):
-        body = BUG_BODY.replace("Blocks use (I cannot continue)", "Blocks use (I cannot continue) please")
-        self.assertNotIn("sev-blocker", ifl.labels_for(body))
+        body = BUG_BODY.replace("Mac, inside aidcx terminal", "Mac, inside aidcx terminal please")
+        self.assertNotIn("mac", ifl.labels_for(body))
 
     def test_empty_and_none_body(self):
         self.assertEqual(ifl.labels_for(""), [])

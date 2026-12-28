@@ -1,6 +1,6 @@
 name: Issue auto-label
 
-# Adds area, platform and severity labels from the answers of the issue forms.
+# Adds platform labels from the answers of the issue forms.
 # The issue body is untrusted: it is read from the event file by the script and
 # never interpolated into a shell command.
 

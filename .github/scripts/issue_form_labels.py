@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map the answers of an issue form to area, platform and severity labels.
+"""Map the answers of an issue form to platform labels.
 
 GitHub renders an issue form as Markdown: one "### <field label>" heading per
 field, a blank line, then the answer ("_No response_" when it was left empty).
@@ -14,32 +14,13 @@ import sys
 
 # Field label in the form -> {dropdown option text -> label}. Keep these in
 # sync with .github/ISSUE_TEMPLATE/*.yml and .github/labels.yml.
-AREA = {
-    "Runtime sandbox": "sandbox",
-    "Agent tools": "mcp",
-    "Agent harness": "harness",
-    "Applications": "apps",
-    "Enhanced interactions (video, audio, devices)": "hitl",
-    "Documentation": "docs",
-    "mait.sh portal and MCP": "portal",
-    "xCAIO portal and MCP": "xcaio",
-    "Support assistant": "support",
-    "Security and privacy": "security-privacy",
-}
 PLATFORM = {
     "Linux": "linux",
     "Mac, inside aidcx terminal": "mac",
     "Windows, inside aidcx terminal": "windows",
 }
-SEVERITY = {
-    "Blocks use (I cannot continue)": "sev-blocker",
-    "Workaround exists": "sev-major",
-    "Cosmetic": "sev-minor",
-}
 FIELDS = {
-    "MAIT component": AREA,
     "Where did you run this?": PLATFORM,
-    "How bad is it?": SEVERITY,
 }
 
 HEADING = re.compile(r"^###\s+(.+?)\s*$")

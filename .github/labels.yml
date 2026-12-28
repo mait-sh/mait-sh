@@ -13,7 +13,8 @@
   color: "d876e3"
   description: "A question about using MAIT"
 
-# Status
+# Status. Accepted, in progress and done are shown by the status of the issue, the component and
+# the impact by issue fields.
 - name: needs-triage
   color: "ededed"
   description: "New; the MAIT Team has not looked at it yet"
@@ -23,50 +24,9 @@
 - name: needs-repro
   color: "f9d0c4"
   description: "We could not reproduce it yet; steps or details needed"
-- name: confirmed
-  color: "0e8a16"
-  description: "Reproduced or accepted by the MAIT Team"
-- name: in-progress
-  color: "1d76db"
-  description: "Being worked on"
 - name: duplicate
   color: "cfd3d7"
   description: "Already reported in another issue"
-- name: wontfix
-  color: "ffffff"
-  description: "Will not be worked on"
-
-# Area
-- name: sandbox
-  color: "c5def5"
-  description: "Area: runtime sandbox (aidcx and the project containers)"
-- name: mcp
-  color: "c5def5"
-  description: "Area: agent tools (MCP servers)"
-- name: harness
-  color: "c5def5"
-  description: "Area: agent harness"
-- name: apps
-  color: "c5def5"
-  description: "Area: applications"
-- name: hitl
-  color: "c5def5"
-  description: "Area: human in the loop, enhanced interactions (video, audio, devices)"
-- name: docs
-  color: "c5def5"
-  description: "Area: documentation"
-- name: portal
-  color: "c5def5"
-  description: "Area: the mait.sh portal and its MCP"
-- name: xcaio
-  color: "c5def5"
-  description: "Area: the xCAIO portal and its MCP"
-- name: support
-  color: "c5def5"
-  description: "Area: support assistant"
-- name: security-privacy
-  color: "c5def5"
-  description: "Area: security and privacy, not vulnerabilities"
 
 # Platform
 - name: linux
@@ -78,14 +38,3 @@
 - name: windows
   color: "bfdadc"
   description: "Platform: Windows with WSL 2"
-
-# Severity
-- name: sev-blocker
-  color: "b60205"
-  description: "Severity: blocks use"
-- name: sev-major
-  color: "d93f0b"
-  description: "Severity: a workaround exists"
-- name: sev-minor
-  color: "fef2c0"
-  description: "Severity: cosmetic"
