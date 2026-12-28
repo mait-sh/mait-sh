@@ -19,7 +19,7 @@ AREA = {
     "Agent tools": "mcp",
     "Agent harness": "harness",
     "Applications": "apps",
-    "Graphical sessions": "desktop",
+    "Enhanced interactions (video, audio, devices)": "desktop",
     "Documentation": "docs",
     "mait.sh portal and MCP": "portal",
     "xCAIO portal and MCP": "xcaio",

@@ -51,7 +51,7 @@
   description: "Area: applications"
 - name: desktop
   color: "c5def5"
-  description: "Area: graphical sessions"
+  description: "Area: enhanced interactions (video, audio, devices)"
 - name: docs
   color: "c5def5"
   description: "Area: documentation"
