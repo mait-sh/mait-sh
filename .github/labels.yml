@@ -2,13 +2,7 @@
 # Format: a flat list; each item has name, color (6 hex digits, no #) and description.
 # Keep values on one line and do not use "#" inside a value.
 
-# Type
-- name: bug
-  color: "d73a4a"
-  description: "Something does not work as documented or as expected"
-- name: enhancement
-  color: "a2eeef"
-  description: "A suggested improvement or new capability"
+# Kind. Bugs and improvements have an issue type, which their forms set.
 - name: question
   color: "d876e3"
   description: "A question about using MAIT"

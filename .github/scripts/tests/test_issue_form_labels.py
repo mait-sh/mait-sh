@@ -185,6 +185,10 @@ class MatchesForms(unittest.TestCase):
         for form in self.forms.values():
             self.assertTrue(set(form["labels"]) <= names, form["labels"])
 
+    def test_types(self):
+        self.assertEqual({name: form.get("type") for name, form in self.forms.items()},
+                         {"bug.yml": "Bug", "enhancement.yml": "Feature", "question.yml": None})
+
 
 if __name__ == "__main__":
     unittest.main()

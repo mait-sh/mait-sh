@@ -1,8 +1,8 @@
 name: Report a problem
 description: Something in MAIT does not work as documented or as you expected.
 title: "[Bug]: "
+type: Bug
 labels:
-  - bug
   - needs-triage
 body:
   - type: markdown
